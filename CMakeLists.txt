@@ -24,11 +24,10 @@ target_compile_features(cube_ca_plugins PUBLIC c_std_99 cxx_std_17)  # Require C
 target_include_directories(cube_ca_plugins PUBLIC
   $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
   $<INSTALL_INTERFACE:include/${PROJECT_NAME}>)
-ament_target_dependencies(
-  cube_ca_plugins
-  etsi_its_cam_msgs
-  pluginlib
-  rclcpp
+target_link_libraries(cube_ca_plugins
+  pluginlib::pluginlib
+  rclcpp::rclcpp
+  ${etsi_its_cam_msgs_TARGETS}
 )
 
 # Causes the visibility macros to use dllexport rather than dllimport,
